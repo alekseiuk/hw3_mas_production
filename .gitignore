@@ -1,0 +1,7 @@
+.venv/
+.env
+.vscode/
+__pycache__/
+*.pyc
+.pytest_cache/
+mcp_fitness_store.json

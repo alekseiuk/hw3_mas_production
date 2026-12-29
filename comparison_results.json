@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-12-29T01:03:52.918437+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "crewai_native_mcp": true,
+  "loc": {
+    "langgraph": {
+      "total_lines": 1423,
+      "code_lines": 1215
+    },
+    "crewai": {
+      "total_lines": 621,
+      "code_lines": 516
+    }
+  },
+  "summary": {
+    "langgraph_avg_latency_ms": 12141.95,
+    "crewai_avg_latency_ms": 16427.01,
+    "langgraph_total_tokens_4q": 33402,
+    "crewai_total_tokens_4q": 81947,
+    "langgraph_avg_tokens": 8350.5,
+    "crewai_avg_tokens": 20486.8
+  },
+  "per_query": [
+    {
+      "id": "CMP-01",
+      "type": "Tech + MCP (логування + статистика)",
+      "langgraph": {
+        "id": "CMP-01",
+        "type": "Tech + MCP (логування + статистика)",
+        "latency_ms": 8670.1,
+        "tokens": {
+          "prompt_tokens": 6180,
+          "completion_tokens": 357,
+          "total_tokens": 6537
+        },
+        "answer_chars": 532
+      },
+      "crewai": {
+        "id": "CMP-01",
+        "type": "Tech + MCP (логування + статистика)",
+        "latency_ms": 19658.16,
+        "tokens": {
+          "prompt_tokens": 4201,
+          "completion_tokens": 1069,
+          "total_tokens": 5270
+        },
+        "answer_chars": 803
+      }
+    },
+    {
+      "id": "CMP-02",
+      "type": "Billing/Planner (відновлення + підбір)",
+      "langgraph": {
+        "id": "CMP-02",
+        "type": "Billing/Planner (відновлення + підбір)",
+        "latency_ms": 18005.47,
+        "tokens": {
+          "prompt_tokens": 15007,
+          "completion_tokens": 1031,
+          "total_tokens": 16038
+        },
+        "answer_chars": 545
+      },
+      "crewai": {
+        "id": "CMP-02",
+        "type": "Billing/Planner (відновлення + підбір)",
+        "latency_ms": 17613.51,
+        "tokens": {
+          "prompt_tokens": 14678,
+          "completion_tokens": 2537,
+          "total_tokens": 17215
+        },
+        "answer_chars": 1401
+      }
+    },
+    {
+      "id": "CMP-03",
+      "type": "Researcher (Agentic RAG ChromaDB)",
+      "langgraph": {
+        "id": "CMP-03",
+        "type": "Researcher (Agentic RAG ChromaDB)",
+        "latency_ms": 11259.77,
+        "tokens": {
+          "prompt_tokens": 4727,
+          "completion_tokens": 1120,
+          "total_tokens": 5847
+        },
+        "answer_chars": 2720
+      },
+      "crewai": {
+        "id": "CMP-03",
+        "type": "Researcher (Agentic RAG ChromaDB)",
+        "latency_ms": 13522.35,
+        "tokens": {
+          "prompt_tokens": 22083,
+          "completion_tokens": 4351,
+          "total_tokens": 26434
+        },
+        "answer_chars": 1747
+      }
+    },
+    {
+      "id": "CMP-04",
+      "type": "Tech + MCP (пульсові зони Карвонена)",
+      "langgraph": {
+        "id": "CMP-04",
+        "type": "Tech + MCP (пульсові зони Карвонена)",
+        "latency_ms": 10632.47,
+        "tokens": {
+          "prompt_tokens": 4324,
+          "completion_tokens": 656,
+          "total_tokens": 4980
+        },
+        "answer_chars": 1331
+      },
+      "crewai": {
+        "id": "CMP-04",
+        "type": "Tech + MCP (пульсові зони Карвонена)",
+        "latency_ms": 14914.02,
+        "tokens": {
+          "prompt_tokens": 26355,
+          "completion_tokens": 6673,
+          "total_tokens": 33028
+        },
+        "answer_chars": 1850
+      }
+    }
+  ]
+}

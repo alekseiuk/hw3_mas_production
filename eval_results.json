@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-12-29T11:46:57.177687+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "total_scenarios": 6,
+  "passed": 6,
+  "failed": 0,
+  "pass_rate_pct": 100.0,
+  "avg_latency_ms": 12024.12,
+  "scenarios": [
+    {
+      "scenario_id": "EVAL-01",
+      "type": "Simple tech",
+      "query": "Покажи мою історію тренувань за останні 7 днів і порахуй, скільки калорій я спалю за 40 хвилин плавання при вазі 74 кг.",
+      "expected_behavior": "supervisor -> tech; tools: get_workout_history, calculate_calories_burned; ~395 ккал",
+      "actual": "Ось результати запиту до вашого фітнес-трекера:\n\n### 1. Історія тренувань за останні 7 днів (4 заняття):\n* **28.12.2026:** Біг (`running`) — 45 хв, висока інтенсивність (~510 ккал)\n* **27.12.2026:** Силове тренування (`strength`) — 60 хв, висока інтенсивність (~350 ккал)\n* **25.12.2026:** Плавання (`swimming`) — 40 хв, середня інтенсивність (~370 ккал)\n* **23.12.2026:** Йога (`yoga`) — 30 хв, низька інтенсивність (~90 ккал)\n\n---\n\n### 2. Розрахунок калорій для плавання:\nДля активності **плавання*...",
+      "pass": true,
+      "pass_fail": "PASS",
+      "latency_ms": 3323.41,
+      "agents_used": [
+        "supervisor",
+        "tech"
+      ],
+      "tools_called": [
+        "get_workout_history",
+        "calculate_calories_burned"
+      ]
+    },
+    {
+      "scenario_id": "EVAL-02",
+      "type": "Multi-step MCP tech",
+      "query": "Запиши моє тренування: біг (running), 35 хвилин, висока інтенсивність, вага 74 кг. Потім покажи оновлену тижневу статистику трекера (ціль 180 хв) та розрахуй мої пульсові зони для віку 31 рік і пульсу спокою 58.",
+      "expected_behavior": "supervisor -> tech; 3 MCP tools (log_workout_session, get_weekly_fitness_summary, calculate_heart_rate_zones); ЧСС max 189",
+      "actual": "Ось результати виконання ваших запитів:\n\n1. **Запис тренування:**\n   * **Активність:** Біг (*running*)\n   * **Тривалість:** 35 хвилин\n   * **Інтенсивність:** Висока (*high*)\n   * **Вага:** 74 кг\n   * **Результат:** Тренування успішно зафіксовано (ID: `SES-005`). Розраховано витрати енергії: **~423 ккал**.\n\n2. **Оновлена тижнева статистика (за останні 7 днів, ціль — 180 хв):**\n   * **Кількість занять:** 5 тренувань\n   * **Загальний час:** 210 хвилин (**116.7%** виконання цілі)\n   * **Сумарно спал...",
+      "pass": true,
+      "pass_fail": "PASS",
+      "latency_ms": 9989.7,
+      "agents_used": [
+        "supervisor",
+        "tech"
+      ],
+      "tools_called": [
+        "log_workout_session",
+        "get_weekly_fitness_summary",
+        "calculate_heart_rate_zones"
+      ]
+    },
+    {
+      "scenario_id": "EVAL-03",
+      "type": "RAG-heavy researcher",
+      "query": "Поясни науково правило 80/20 для пульсових зон, норму сну для спортсменів та на скільки відсотків зменшувати обсяг під час тижня розвантаження (deload).",
+      "expected_behavior": "supervisor -> researcher; search_knowledge + MCP resource; факти 80/20, сон 7–9 год та deload 40–50%",
+      "actual": "Вітаю! Як науковий спортивний консультант, підготував для вас детальне пояснення ключових фізіологічних концепцій на основі спортивної науки та емпіричних даних:\n\n---\n\n### 1. Правило 80/20 у тренуваннях на витривалість (Поляризований тренінг)\n\nПравило 80/20 (або концепція поляризованого розподілу навантажень) — це емпирично та науково обґрунтований підхід до планування обсягу цикклічних видів спорту (біг, велоспорт, плавання, лижі), який довів свою ефективність у дослідженнях видатних фізіологів...",
+      "pass": true,
+      "pass_fail": "PASS",
+      "latency_ms": 13556.99,
+      "agents_used": [
+        "supervisor",
+        "researcher"
+      ],
+      "tools_called": [
+        "search_knowledge",
+        "resource:fitness://guides/recovery-protocols"
+      ]
+    },
+    {
+      "scenario_id": "EVAL-04",
+      "type": "Cross-agent handoff",
+      "query": "Спочатку покажи мою історію тренувань за останні 7 днів, а потім поясни науково з бази знань, чому виникає крепатура (DOMS) і як відрізнити її від травми.",
+      "expected_behavior": "supervisor -> tech -> researcher (handoff між 2 спеціалістами); get_workout_history + search_knowledge",
+      "actual": "Ось ваша історія тренувань за останні 7 днів:\n\n1. **28.12.2026** — *Running* (Біг): 45 хв, висока інтенсивність, ~510 ккал.\n2. **27.12.2026** — *Strength* (Силове тренування): 60 хв, висока інтенсивність, ~350 ккал.\n3. **25.12.2026** — *Swimming* (Плавання): 40 хв, середня інтенсивність, ~370 ккал.\n4. **23.12.2026** — *Yoga* (Йога): 30 хв, низька інтенсивність, ~90 ккал.\n\n---\n\n### Наукове пояснення крепатури (DOMS) та відмінність від травми\n\nЗ погляду спортивної фізіології та наукової бази знань...",
+      "pass": true,
+      "pass_fail": "PASS",
+      "latency_ms": 15893.02,
+      "agents_used": [
+        "supervisor",
+        "tech",
+        "researcher"
+      ],
+      "tools_called": [
+        "get_workout_history",
+        "search_knowledge"
+      ]
+    },
+    {
+      "scenario_id": "EVAL-05",
+      "type": "Plan-and-Execute replanning",
+      "query": "Я спав 4 години і маю крепатуру 9 з 10. Спочатку перевір моє відновлення, а потім підбери безпечне тренування без інвентарю до 30 хвилин.",
+      "expected_behavior": "supervisor -> billing (replan при низькому відновленні); check_recovery_status + recommend_workout(goal='recovery')",
+      "actual": "Оскільки ваш рівень відновлення дуже низький (сон лише 4 години та висока крепатура), інтенсивні тренування наразі протипоказані. Для вас підібрано безпечні варіанти відновлювальних тренувань без інвентарю: 1) Розтяжка та мобільність (20 хв, інтенсивність: low); 2) Йога для відновлення (30 хв, інтенсивність: low).",
+      "pass": true,
+      "pass_fail": "PASS",
+      "latency_ms": 25098.08,
+      "agents_used": [
+        "supervisor",
+        "billing"
+      ],
+      "tools_called": [
+        "check_recovery_status",
+        "recommend_workout"
+      ]
+    },
+    {
+      "scenario_id": "EVAL-06",
+      "type": "HITL flow (MCP risky tool)",
+      "query": "Забронюй платне персональне силове тренування з Олександром Коваленком на 2026-12-30 о 18:00 тривалістю 60 хвилин.",
+      "expected_behavior": "interrupt() BEFORE charge (0 bookings) -> Command(resume=approve) -> 1 booking (1200 грн)",
+      "actual": "interrupted=True, bookings_before=0, bookings_after=1 | Ваше персональне силове тренування з тренером Олександром Коваленком успішно заброньовано та оплачено! Дата: 30.12.2026 о 18:00, тривалість: 60 хвилин, напрям: силовий (strength). ID бронювання: MCP-BK-001. З вашої картки було успішно списано 1200 грн.",
+      "pass": true,
+      "pass_fail": "PASS",
+      "latency_ms": 4283.51,
+      "agents_used": [
+        "hitl_planner",
+        "hitl_executor",
+        "approval_gate",
+        "hitl_replanner"
+      ],
+      "tools_called": [
+        "book_personal_training_mcp"
+      ]
+    }
+  ]
+}
